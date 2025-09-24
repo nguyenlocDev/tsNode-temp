@@ -1,9 +1,9 @@
 import compression from "compression";
 import helmet from "helmet";
-import express from "express";
-import morgan from "morgan";
+import express, { NextFunction, Request, Response } from "express";
 import ApiError from "./utils/apiErrors";
 import { errorHandlingMiddleware } from "./middlewares/errorMiddlewares";
+import morgan from "morgan";
 const app = express();
 //use pakage
 app.use(express.json());
@@ -15,10 +15,10 @@ app.use(compression());
 
 const PORT = process.env.PORT || 3000;
 
-//start-server
-
+import authRouter from './routes/auth.routes'
+app.use('/api/auth', authRouter)
 //error handler 404
-app.use((req, res, next) => {
+app.use((req: Request, res: Response, next: NextFunction) => {
   const error = new ApiError(404, `Not Found - ${req.originalUrl}`);
   next(error); // đẩy vào errorHandlingMiddleware
 });
